@@ -29,474 +29,102 @@
     padding-bottom: 40px;
   }
 
-  /* HEADER */
-  .header {
-    padding: 24px 20px 16px;
-    border-bottom: 1px solid var(--border);
-  }
+  .header { padding: 24px 20px 16px; border-bottom: 1px solid var(--border); }
+  .header-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+  .header-title { font-family: 'Barlow Condensed', sans-serif; font-size: 48px; font-weight: 900; line-height: 1; letter-spacing: -0.01em; color: var(--white); }
+  .header-sub { font-size: 13px; color: var(--grey); margin-top: 6px; }
 
-  .header-eyebrow {
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 4px;
-  }
+  .sticky-progress { position: sticky; top: 0; z-index: 10; background: var(--black); padding: 10px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .progress-bar-track { flex: 1; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--orange); border-radius: 2px; transition: width 0.3s ease; width: 0%; }
+  .progress-count { font-size: 12px; font-weight: 600; color: var(--grey); white-space: nowrap; }
 
-  .header-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 48px;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.01em;
-    color: var(--white);
-  }
+  .round-section { padding: 20px 20px 0; }
+  .round-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); margin-bottom: 12px; }
+  .round-tracker { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .round-btn { background: var(--card); border: 1.5px solid var(--border); border-radius: 10px; padding: 14px 0; text-align: center; cursor: pointer; transition: all 0.18s ease; -webkit-tap-highlight-color: transparent; user-select: none; }
+  .round-btn .round-num { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900; color: var(--grey); line-height: 1; display: block; transition: color 0.18s ease; }
+  .round-btn .round-text { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); display: block; margin-top: 2px; transition: color 0.18s ease; }
+  .round-btn.active { background: var(--orange); border-color: var(--orange); }
+  .round-btn.active .round-num, .round-btn.active .round-text { color: var(--white); }
+  .round-btn.done { background: #001A0D; border-color: var(--green); }
+  .round-btn.done .round-num, .round-btn.done .round-text { color: var(--green); }
 
-  .header-sub {
-    font-size: 13px;
-    color: var(--grey);
-    margin-top: 6px;
-  }
+  .rest-bar { margin: 16px 20px 0; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .rest-bar-left { display: flex; align-items: center; gap: 10px; }
+  .rest-icon { font-size: 18px; }
+  .rest-text { font-size: 13px; font-weight: 500; color: var(--white); }
+  .rest-sub { font-size: 11px; color: var(--grey); margin-top: 1px; }
+  .rest-countdown { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900; color: var(--orange); letter-spacing: -0.02em; min-width: 52px; text-align: right; }
 
-  /* ROUND TRACKER */
-  .round-section {
-    padding: 20px 20px 0;
-  }
+  .exercises { padding: 24px 20px 0; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); margin-bottom: 12px; }
 
-  .round-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--grey);
-    margin-bottom: 12px;
-  }
+  .exercise-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; transition: border-color 0.15s ease; }
+  .exercise-card.completed { border-color: var(--green); }
+  .exercise-card.completed .ex-num { color: var(--green); opacity: 0.25; }
 
-  .round-tracker {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
-  }
+  .exercise-top { display: flex; align-items: flex-start; padding: 16px 14px 14px 0; }
+  .ex-num { font-family: 'Barlow Condensed', sans-serif; font-size: 72px; font-weight: 900; line-height: 0.85; color: var(--orange); opacity: 0.18; width: 66px; min-width: 66px; text-align: center; padding-top: 2px; transition: all 0.15s ease; letter-spacing: -0.02em; }
+  .ex-content { flex: 1; }
+  .ex-name { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 0.01em; color: var(--white); line-height: 1.1; text-transform: uppercase; }
+  .ex-sets { font-size: 13px; font-weight: 600; color: var(--orange); margin-top: 3px; }
+  .ex-cue { font-size: 12px; color: var(--grey); margin-top: 5px; line-height: 1.45; }
+  .ex-check { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; margin-left: 10px; margin-top: 2px; flex-shrink: 0; transition: all 0.15s ease; font-size: 15px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .exercise-card.completed .ex-check { background: var(--green); border-color: var(--green); color: var(--black); font-weight: 700; }
 
-  .round-btn {
-    background: var(--card);
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 0;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.18s ease;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-  }
+  .ex-actions { display: flex; gap: 8px; padding: 0 14px 14px 66px; }
+  .video-btn { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: var(--black); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; flex: 1; -webkit-tap-highlight-color: transparent; transition: border-color 0.15s ease; }
+  .video-btn:active { border-color: var(--orange); }
+  .video-play { width: 22px; height: 22px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 9px; color: var(--black); padding-left: 1px; }
+  .video-btn-text { font-size: 12px; font-weight: 600; color: var(--white); }
+  .video-btn-source { font-size: 10px; color: var(--grey); margin-top: 1px; }
+  .info-btn { display: flex; align-items: center; justify-content: center; width: 42px; background: var(--black); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; -webkit-tap-highlight-color: transparent; color: var(--grey); font-size: 15px; flex-shrink: 0; transition: all 0.15s ease; }
+  .info-btn.open { border-color: var(--orange); color: var(--orange); }
+  .info-btn-wide { flex: 1; width: auto; gap: 8px; font-size: 12px; font-weight: 600; color: var(--grey); }
 
-  .round-btn .round-num {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 28px;
-    font-weight: 900;
-    color: var(--grey);
-    line-height: 1;
-    display: block;
-    transition: color 0.18s ease;
-  }
+  .ex-detail { display: none; border-top: 1px solid var(--border); padding: 14px 16px; background: #141414; }
+  .ex-detail.open { display: block; }
+  .detail-title { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); margin-bottom: 8px; }
+  .detail-text { font-size: 13px; color: #CCCCCC; line-height: 1.6; }
+  .progress-tag { display: inline-block; background: var(--orange-dim); border: 1px solid var(--orange); border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: var(--orange); margin-top: 10px; letter-spacing: 0.05em; }
 
-  .round-btn .round-text {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--grey);
-    display: block;
-    margin-top: 2px;
-    transition: color 0.18s ease;
-  }
+  .completion { display: none; margin: 24px 20px 0; background: #001A0D; border: 1.5px solid var(--green); border-radius: 14px; padding: 24px 20px; text-align: center; }
+  .completion.show { display: block; }
+  .completion-icon { font-size: 40px; margin-bottom: 8px; }
+  .completion-title { font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 900; color: var(--green); text-transform: uppercase; letter-spacing: 0.02em; }
+  .completion-sub { font-size: 13px; color: var(--grey); margin-top: 6px; line-height: 1.5; }
 
-  .round-btn.active {
-    background: var(--orange);
-    border-color: var(--orange);
-  }
+  .reset-btn { display: block; margin: 16px 20px 0; width: calc(100% - 40px); background: transparent; border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--grey); font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent; letter-spacing: 0.03em; }
 
-  .round-btn.active .round-num,
-  .round-btn.active .round-text {
-    color: var(--white);
-  }
-
-  .round-btn.done {
-    background: #001A0D;
-    border-color: var(--green);
-  }
-
-  .round-btn.done .round-num,
-  .round-btn.done .round-text {
-    color: var(--green);
-  }
-
-  /* REST TIMER */
-  .rest-bar {
-    margin: 16px 20px 0;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .rest-bar-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .rest-icon {
-    font-size: 18px;
-  }
-
-  .rest-text {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--white);
-  }
-
-  .rest-sub {
-    font-size: 11px;
-    color: var(--grey);
-    margin-top: 1px;
-  }
-
-  .rest-countdown {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 32px;
-    font-weight: 900;
-    color: var(--orange);
-    letter-spacing: -0.02em;
-    min-width: 52px;
-    text-align: right;
-  }
-
-  /* EXERCISES */
-  .exercises {
-    padding: 24px 20px 0;
-  }
-
-  .section-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--grey);
-    margin-bottom: 12px;
-  }
-
-  .exercise-card {
-    background: var(--card);
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    margin-bottom: 10px;
-    overflow: hidden;
-    transition: border-color 0.15s ease;
-    position: relative;
-  }
-
-  .exercise-card.completed {
-    border-color: var(--green);
-  }
-
-  .exercise-card.completed .ex-num {
-    color: var(--green);
-    opacity: 0.25;
-  }
-
-  .exercise-inner {
-    padding: 16px 16px 16px 0;
-    display: flex;
-    align-items: flex-start;
-    gap: 0;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .ex-num {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 72px;
-    font-weight: 900;
-    line-height: 0.85;
-    color: var(--orange);
-    opacity: 0.18;
-    width: 72px;
-    min-width: 72px;
-    text-align: center;
-    padding-top: 2px;
-    transition: all 0.15s ease;
-    letter-spacing: -0.02em;
-  }
-
-  .ex-content {
-    flex: 1;
-  }
-
-  .ex-name {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--white);
-    line-height: 1.1;
-    text-transform: uppercase;
-  }
-
-  .ex-sets {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--orange);
-    margin-top: 3px;
-  }
-
-  .ex-cue {
-    font-size: 12px;
-    color: var(--grey);
-    margin-top: 5px;
-    line-height: 1.45;
-  }
-
-  .ex-check {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 2px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: 12px;
-    margin-top: 2px;
-    flex-shrink: 0;
-    transition: all 0.15s ease;
-    font-size: 14px;
-  }
-
-  .exercise-card.completed .ex-check {
-    background: var(--green);
-    border-color: var(--green);
-  }
-
-  /* PROGRESS DETAIL */
-  .ex-detail {
-    display: none;
-    border-top: 1px solid var(--border);
-    padding: 14px 16px;
-    background: #141414;
-  }
-
-  .ex-detail.open {
-    display: block;
-  }
-
-  .detail-title {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--grey);
-    margin-bottom: 8px;
-  }
-
-  .detail-text {
-    font-size: 13px;
-    color: #CCCCCC;
-    line-height: 1.6;
-  }
-
-  .progress-tag {
-    display: inline-block;
-    background: var(--orange-dim);
-    border: 1px solid var(--orange);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--orange);
-    margin-top: 10px;
-    letter-spacing: 0.05em;
-  }
-
-  .video-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-    padding: 10px 12px;
-    background: var(--black);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .video-link:active {
-    border-color: var(--orange);
-  }
-
-  .video-play {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--orange);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 10px;
-    color: var(--black);
-  }
-
-  .video-link-text {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--white);
-  }
-
-  .video-link-source {
-    font-size: 10px;
-    color: var(--grey);
-    margin-top: 1px;
-  }
-
-  /* COMPLETION */
-  .completion {
-    display: none;
-    margin: 24px 20px 0;
-    background: #001A0D;
-    border: 1.5px solid var(--green);
-    border-radius: 14px;
-    padding: 24px 20px;
-    text-align: center;
-  }
-
-  .completion.show {
-    display: block;
-  }
-
-  .completion-icon {
-    font-size: 40px;
-    margin-bottom: 8px;
-  }
-
-  .completion-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 36px;
-    font-weight: 900;
-    color: var(--green);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-  }
-
-  .completion-sub {
-    font-size: 13px;
-    color: var(--grey);
-    margin-top: 6px;
-    line-height: 1.5;
-  }
-
-  /* RESET */
-  .reset-btn {
-    display: block;
-    margin: 16px 20px 0;
-    width: calc(100% - 40px);
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-    color: var(--grey);
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    letter-spacing: 0.03em;
-  }
-
-  /* STICKY PROGRESS */
-  .sticky-progress {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--black);
-    padding: 10px 20px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .progress-bar-track {
-    flex: 1;
-    height: 3px;
-    background: var(--border);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--orange);
-    border-radius: 2px;
-    transition: width 0.3s ease;
-    width: 0%;
-  }
-
-  .progress-count {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--grey);
-    white-space: nowrap;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="header-eyebrow">Mon & Fri · 15–20 min</div>
+  <div class="header-eyebrow">Mon &amp; Fri &middot; 15&ndash;20 min</div>
   <div class="header-title">Strength<br>Session</div>
-  <div class="header-sub">3 rounds · posterior chain focus · all equipment</div>
+  <div class="header-sub">3 rounds &middot; posterior chain focus &middot; all equipment</div>
 </div>
 
 <div class="sticky-progress">
-  <div class="progress-bar-track">
-    <div class="progress-bar-fill" id="progressFill"></div>
-  </div>
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
   <div class="progress-count" id="progressCount">0 / 6</div>
 </div>
 
 <div class="round-section">
   <div class="round-label">Round</div>
   <div class="round-tracker">
-    <div class="round-btn active" onclick="setRound(1)" id="r1">
-      <span class="round-num">1</span>
-      <span class="round-text">Go</span>
-    </div>
-    <div class="round-btn" onclick="setRound(2)" id="r2">
-      <span class="round-num">2</span>
-      <span class="round-text">Rest 90s</span>
-    </div>
-    <div class="round-btn" onclick="setRound(3)" id="r3">
-      <span class="round-num">3</span>
-      <span class="round-text">Finish strong</span>
-    </div>
+    <div class="round-btn active" onclick="setRound(1)" id="r1"><span class="round-num">1</span><span class="round-text">Go</span></div>
+    <div class="round-btn" onclick="setRound(2)" id="r2"><span class="round-num">2</span><span class="round-text">Rest 90s</span></div>
+    <div class="round-btn" onclick="setRound(3)" id="r3"><span class="round-num">3</span><span class="round-text">Finish strong</span></div>
   </div>
 </div>
 
 <div class="rest-bar" id="restBar" onclick="toggleTimer()">
   <div class="rest-bar-left">
-    <span class="rest-icon">⏱</span>
+    <span class="rest-icon">&#9201;</span>
     <div>
       <div class="rest-text">Rest timer</div>
       <div class="rest-sub" id="restSub">Tap to start 90s between rounds</div>
@@ -506,148 +134,156 @@
 </div>
 
 <div class="exercises">
-  <div class="section-label">Exercises — tap to check off</div>
+  <div class="section-label">Exercises &mdash; tap the circle to check off</div>
 
-  <!-- 1. Glute Bridge -->
   <div class="exercise-card" id="ex1">
-    <div class="exercise-inner" onclick="toggleExercise(1)">
+    <div class="exercise-top">
       <div class="ex-num">1</div>
       <div class="ex-content">
         <div class="ex-name">Glute Bridge</div>
-        <div class="ex-sets">3 × 12 reps · 2s hold at top</div>
+        <div class="ex-sets">3 &times; 12 reps &middot; 2s hold at top</div>
         <div class="ex-cue">Drive hips to ceiling, squeeze hard. Lower back stays down.</div>
       </div>
-      <div class="ex-check" id="check1"></div>
+      <div class="ex-check" onclick="toggleCheck(1)" id="check1"></div>
+    </div>
+    <div class="ex-actions">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=6yeyt5mUo94" target="_blank" rel="noopener">
+        <div class="video-play">&#9654;</div>
+        <div><div class="video-btn-text">Watch form</div><div class="video-btn-source">Runna &middot; 2 min</div></div>
+      </a>
+      <div class="info-btn" onclick="toggleDetail(1)" id="info1">&#9432;</div>
     </div>
     <div class="ex-detail" id="detail1">
       <div class="detail-title">Why this matters</div>
       <div class="detail-text">Cycling and desk work switch your glutes off. This wakes them up and directly unloads your lower back.</div>
-      <div class="progress-tag">Progress → single-leg, then dumbbell across hips</div>
+      <div class="progress-tag">Progress &rarr; single-leg, then dumbbell across hips</div>
     </div>
   </div>
 
-  <!-- 2. Dumbbell Row -->
   <div class="exercise-card" id="ex2">
-    <div class="exercise-inner" onclick="toggleExercise(2)">
+    <div class="exercise-top">
       <div class="ex-num">2</div>
       <div class="ex-content">
         <div class="ex-name">Dumbbell Row</div>
-        <div class="ex-sets">3 × 10 each side</div>
-        <div class="ex-cue">One hand on bench. Pull elbow to hip — not to shoulder. Slow on the way down.</div>
+        <div class="ex-sets">3 &times; 10 each side</div>
+        <div class="ex-cue">One hand on bench. Pull elbow to hip &mdash; not to shoulder. Slow on the way down.</div>
       </div>
-      <div class="ex-check" id="check2"></div>
+      <div class="ex-check" onclick="toggleCheck(2)" id="check2"></div>
+    </div>
+    <div class="ex-actions">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=fURsHPHgssI" target="_blank" rel="noopener">
+        <div class="video-play">&#9654;</div>
+        <div><div class="video-btn-text">Watch form</div><div class="video-btn-source">Tutorial &middot; 2 min</div></div>
+      </a>
+      <div class="info-btn" onclick="toggleDetail(2)" id="info2">&#9432;</div>
     </div>
     <div class="ex-detail" id="detail2">
       <div class="detail-title">Why this matters</div>
-      <div class="detail-text">Targets mid-back and rear shoulder — the muscles stopping you from hunching over the bars and your desk.</div>
-      <div class="progress-tag">Progress → heavier weight, 3s lowering tempo</div>
+      <div class="detail-text">Targets mid-back and rear shoulder &mdash; the muscles stopping you from hunching over the bars and your desk.</div>
+      <div class="progress-tag">Progress &rarr; heavier weight, 3s lowering tempo</div>
     </div>
   </div>
 
-  <!-- 3. Dead Bug -->
   <div class="exercise-card" id="ex3">
-    <div class="exercise-inner" onclick="toggleExercise(3)">
+    <div class="exercise-top">
       <div class="ex-num">3</div>
       <div class="ex-content">
         <div class="ex-name">Dead Bug</div>
-        <div class="ex-sets">3 × 8 each side</div>
-        <div class="ex-cue">Arms up, knees at 90°. Lower opposite arm and leg. Lower back must stay flat on the mat the whole time.</div>
+        <div class="ex-sets">3 &times; 8 each side</div>
+        <div class="ex-cue">Arms up, knees at 90&deg;. Lower opposite arm and leg. Lower back stays flat on the mat.</div>
       </div>
-      <div class="ex-check" id="check3"></div>
+      <div class="ex-check" onclick="toggleCheck(3)" id="check3"></div>
+    </div>
+    <div class="ex-actions">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=bxn9FBrt4-A" target="_blank" rel="noopener">
+        <div class="video-play">&#9654;</div>
+        <div><div class="video-btn-text">Watch form</div><div class="video-btn-source">NASM &middot; 1 min</div></div>
+      </a>
+      <div class="info-btn" onclick="toggleDetail(3)" id="info3">&#9432;</div>
     </div>
     <div class="ex-detail" id="detail3">
       <div class="detail-title">Why this matters</div>
       <div class="detail-text">Deep core stability without loading your spine. Essential foundation before your running load increases.</div>
-      <div class="progress-tag">Progress → slower tempo, small dumbbell in hand</div>
-      <a class="video-link" href="https://www.youtube.com/watch?v=bxn9FBrt4-A" target="_blank" rel="noopener">
-        <div class="video-play">▶</div>
-        <div>
-          <div class="video-link-text">Watch form — Dead Bug</div>
-          <div class="video-link-source">NASM · 1 min</div>
-        </div>
-      </a>
+      <div class="progress-tag">Progress &rarr; slower tempo, small dumbbell in hand</div>
     </div>
   </div>
 
-  <!-- 4. Face Pull -->
   <div class="exercise-card" id="ex4">
-    <div class="exercise-inner" onclick="toggleExercise(4)">
+    <div class="exercise-top">
       <div class="ex-num">4</div>
       <div class="ex-content">
         <div class="ex-name">Face Pull</div>
-        <div class="ex-sets">3 × 12 reps</div>
+        <div class="ex-sets">3 &times; 12 reps</div>
         <div class="ex-cue">Band at face height. Pull toward nose, elbows high and wide. Pause 1s at the end.</div>
       </div>
-      <div class="ex-check" id="check4"></div>
+      <div class="ex-check" onclick="toggleCheck(4)" id="check4"></div>
+    </div>
+    <div class="ex-actions">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=AlTGQrDOd98" target="_blank" rel="noopener">
+        <div class="video-play">&#9654;</div>
+        <div><div class="video-btn-text">Watch form</div><div class="video-btn-source">Runna &middot; 2 min</div></div>
+      </a>
+      <div class="info-btn" onclick="toggleDetail(4)" id="info4">&#9432;</div>
     </div>
     <div class="ex-detail" id="detail4">
       <div class="detail-title">Why this matters</div>
-      <div class="detail-text">Directly targets rear deltoids and rotator cuff — the root of your shoulder tightness and the injury risk for cyclists.</div>
-      <div class="progress-tag">Progress → heavier band, longer pause</div>
-      <a class="video-link" href="https://www.youtube.com/watch?v=AlTGQrDOd98" target="_blank" rel="noopener">
-        <div class="video-play">▶</div>
-        <div>
-          <div class="video-link-text">Watch form — Banded Face Pull</div>
-          <div class="video-link-source">Runna · 2 min</div>
-        </div>
-      </a>
+      <div class="detail-text">Directly targets rear deltoids and rotator cuff &mdash; the root of your shoulder tightness and the injury risk for cyclists.</div>
+      <div class="progress-tag">Progress &rarr; heavier band, longer pause</div>
     </div>
   </div>
 
-  <!-- 5. Romanian Deadlift -->
   <div class="exercise-card" id="ex5">
-    <div class="exercise-inner" onclick="toggleExercise(5)">
+    <div class="exercise-top">
       <div class="ex-num">5</div>
       <div class="ex-content">
         <div class="ex-name">Romanian Deadlift</div>
-        <div class="ex-sets">3 × 10 reps</div>
-        <div class="ex-cue">Hinge at hip, push hips back. Lower weights down your legs until you feel your hamstrings load. Drive hips forward to stand. Back stays flat.</div>
+        <div class="ex-sets">3 &times; 10 reps</div>
+        <div class="ex-cue">Hinge at hip, push hips back. Lower weights down your legs to hamstring stretch. Drive hips forward. Back stays flat.</div>
       </div>
-      <div class="ex-check" id="check5"></div>
+      <div class="ex-check" onclick="toggleCheck(5)" id="check5"></div>
+    </div>
+    <div class="ex-actions">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=aa57T45iFSE" target="_blank" rel="noopener">
+        <div class="video-play">&#9654;</div>
+        <div><div class="video-btn-text">Watch form</div><div class="video-btn-source">NASM &middot; 2 min</div></div>
+      </a>
+      <div class="info-btn" onclick="toggleDetail(5)" id="info5">&#9432;</div>
     </div>
     <div class="ex-detail" id="detail5">
       <div class="detail-title">Why this matters</div>
-      <div class="detail-text">The most important posterior chain builder for cyclists and runners. Hamstrings, glutes, lower back — all in one movement.</div>
-      <div class="progress-tag">Progress → heavier weight, then single leg</div>
-      <a class="video-link" href="https://www.youtube.com/watch?v=aa57T45iFSE" target="_blank" rel="noopener">
-        <div class="video-play">▶</div>
-        <div>
-          <div class="video-link-text">Watch form — Romanian Deadlift</div>
-          <div class="video-link-source">NASM · 2 min</div>
-        </div>
-      </a>
+      <div class="detail-text">The most important posterior chain builder for cyclists and runners. Hamstrings, glutes, lower back &mdash; all in one movement.</div>
+      <div class="progress-tag">Progress &rarr; heavier weight, then single leg</div>
     </div>
   </div>
 
-  <!-- 6. Wall Angels -->
   <div class="exercise-card" id="ex6">
-    <div class="exercise-inner" onclick="toggleExercise(6)">
+    <div class="exercise-top">
       <div class="ex-num">6</div>
       <div class="ex-content">
         <div class="ex-name">Wall Angels</div>
-        <div class="ex-sets">3 × 10 reps · go slow</div>
-        <div class="ex-cue">Back flat on wall, arms in goalpost shape. Slide arms up keeping everything in contact. Start small range — this will be hard.</div>
+        <div class="ex-sets">3 &times; 10 reps &middot; go slow</div>
+        <div class="ex-cue">Back flat on wall, arms in goalpost. Slide arms up keeping contact. Start small range &mdash; this will be hard.</div>
       </div>
-      <div class="ex-check" id="check6"></div>
+      <div class="ex-check" onclick="toggleCheck(6)" id="check6"></div>
+    </div>
+    <div class="ex-actions">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=1UU4VvklQ44" target="_blank" rel="noopener">
+        <div class="video-play">&#9654;</div>
+        <div><div class="video-btn-text">Watch form</div><div class="video-btn-source">Tutorial &middot; 2 min</div></div>
+      </a>
+      <div class="info-btn" onclick="toggleDetail(6)" id="info6">&#9432;</div>
     </div>
     <div class="ex-detail" id="detail6">
       <div class="detail-title">Why this matters</div>
-      <div class="detail-text">Thoracic mobility and shoulder impingement — the two biggest limiters for desk workers on a bike. Expect this to feel impossible at first. That's the point.</div>
-      <div class="progress-tag">Progress → full range overhead, add small dumbbell</div>
-      <a class="video-link" href="https://www.youtube.com/watch?v=1UU4VvklQ44" target="_blank" rel="noopener">
-        <div class="video-play">▶</div>
-        <div>
-          <div class="video-link-text">Watch form — Wall Angels</div>
-          <div class="video-link-source">2 min</div>
-        </div>
-      </a>
+      <div class="detail-text">Thoracic mobility and shoulder impingement &mdash; the two biggest limiters for desk workers on a bike. Expect this to feel impossible at first. That's the point.</div>
+      <div class="progress-tag">Progress &rarr; full range overhead, add small dumbbell</div>
     </div>
   </div>
 
 </div>
 
 <div class="completion" id="completion">
-  <div class="completion-icon">🔥</div>
+  <div class="completion-icon">&#128293;</div>
   <div class="completion-title">Round Done</div>
   <div class="completion-sub" id="completionSub">Tap Round 2 above and go again.<br>Rest 90 seconds first.</div>
 </div>
@@ -661,96 +297,89 @@
   let timerRunning = false;
   let timerSeconds = 90;
   let timerInterval = null;
-  let detailOpen = null;
 
-  function toggleExercise(n) {
+  function toggleCheck(n) {
     const card = document.getElementById('ex' + n);
     const check = document.getElementById('check' + n);
-    const detail = document.getElementById('detail' + n);
-
     if (completed.has(n)) {
-      // Tap again to expand detail only (don't uncheck mid-session)
-      if (detailOpen === n) {
-        detail.classList.remove('open');
-        detailOpen = null;
-      } else {
-        if (detailOpen) document.getElementById('detail' + detailOpen).classList.remove('open');
-        detail.classList.add('open');
-        detailOpen = n;
-      }
-      return;
+      completed.delete(n);
+      card.classList.remove('completed');
+      check.innerHTML = '';
+    } else {
+      completed.add(n);
+      card.classList.add('completed');
+      check.innerHTML = '&#10003;';
     }
-
-    // Mark complete
-    completed.add(n);
-    card.classList.add('completed');
-    check.innerHTML = '✓';
-    check.style.color = '#0D0D0D';
-    check.style.fontWeight = '700';
-
-    // Show detail briefly
-    if (detailOpen && detailOpen !== n) document.getElementById('detail' + detailOpen).classList.remove('open');
-    detail.classList.add('open');
-    detailOpen = n;
-
     updateProgress();
     checkRoundComplete();
   }
 
+  function toggleDetail(n) {
+    const detail = document.getElementById('detail' + n);
+    const info = document.getElementById('info' + n);
+    if (detail.classList.contains('open')) {
+      detail.classList.remove('open');
+      info.classList.remove('open');
+    } else {
+      detail.classList.add('open');
+      info.classList.add('open');
+    }
+  }
+
   function updateProgress() {
     const count = completed.size;
-    const fill = (count / TOTAL) * 100;
-    document.getElementById('progressFill').style.width = fill + '%';
+    document.getElementById('progressFill').style.width = (count / TOTAL) * 100 + '%';
     document.getElementById('progressCount').textContent = count + ' / ' + TOTAL;
   }
 
   function checkRoundComplete() {
+    const comp = document.getElementById('completion');
     if (completed.size === TOTAL) {
-      const comp = document.getElementById('completion');
       comp.classList.add('show');
       if (currentRound === 3) {
-        document.getElementById('completionSub').textContent = 'All 3 rounds complete. That\'s the session done.';
-        document.getElementById('completion').querySelector('.completion-title').textContent = 'Session Done';
-        document.getElementById('completion').querySelector('.completion-icon').textContent = '💪';
+        document.getElementById('completionSub').innerHTML = 'All 3 rounds complete. That\'s the session done.';
+        comp.querySelector('.completion-title').textContent = 'Session Done';
+        comp.querySelector('.completion-icon').innerHTML = '&#128170;';
+        const r3 = document.getElementById('r3');
+        r3.classList.remove('active');
+        r3.classList.add('done');
+        r3.querySelector('.round-text').textContent = 'Done \u2713';
       } else {
-        document.getElementById('completionSub').textContent = 'Rest 90 seconds, then tap Round ' + (currentRound + 1) + ' above.';
+        document.getElementById('completionSub').innerHTML = 'Rest 90 seconds, then tap Round ' + (currentRound + 1) + ' above.';
       }
       comp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      comp.classList.remove('show');
+      // If user unchecks after finishing round 3, revert its button to active
+      if (currentRound === 3) {
+        const r3 = document.getElementById('r3');
+        if (r3.classList.contains('done')) {
+          r3.classList.remove('done');
+          r3.classList.add('active');
+          r3.querySelector('.round-text').textContent = 'Finish strong';
+        }
+      }
     }
   }
 
   function setRound(n) {
     if (n <= currentRound + 1) {
-      // Mark previous rounds done
       for (let i = 1; i < n; i++) {
         const btn = document.getElementById('r' + i);
         btn.classList.remove('active');
         btn.classList.add('done');
-        btn.querySelector('.round-text').textContent = 'Done ✓';
+        btn.querySelector('.round-text').textContent = 'Done \u2713';
       }
       document.getElementById('r' + n).classList.add('active');
-      if (n > 1) {
-        document.getElementById('r' + (n-1)).classList.remove('active');
-      }
+      if (n > 1) document.getElementById('r' + (n-1)).classList.remove('active');
       currentRound = n;
-
-      // Reset exercises for new round
       completed.clear();
       for (let i = 1; i <= TOTAL; i++) {
-        const card = document.getElementById('ex' + i);
-        const check = document.getElementById('check' + i);
-        const detail = document.getElementById('detail' + i);
-        card.classList.remove('completed');
-        check.innerHTML = '';
-        check.style.color = '';
-        check.style.fontWeight = '';
-        detail.classList.remove('open');
+        document.getElementById('ex' + i).classList.remove('completed');
+        document.getElementById('check' + i).innerHTML = '';
       }
-      detailOpen = null;
       document.getElementById('completion').classList.remove('show');
       updateProgress();
-
-      // Scroll to exercises
       document.querySelector('.exercises').scrollIntoView({ behavior: 'smooth' });
     }
   }
@@ -764,7 +393,7 @@
       document.getElementById('restSub').textContent = 'Tap to start 90s between rounds';
     } else {
       timerRunning = true;
-      document.getElementById('restSub').textContent = 'Running — tap to cancel';
+      document.getElementById('restSub').textContent = 'Running \u2014 tap to cancel';
       timerInterval = setInterval(() => {
         timerSeconds--;
         const m = Math.floor(timerSeconds / 60);
@@ -775,7 +404,7 @@
           timerRunning = false;
           timerSeconds = 90;
           document.getElementById('restCountdown').textContent = 'GO';
-          document.getElementById('restSub').textContent = 'Rest done — start your next round';
+          document.getElementById('restSub').textContent = 'Rest done \u2014 start your next round';
           setTimeout(() => {
             document.getElementById('restCountdown').textContent = '1:30';
             document.getElementById('restSub').textContent = 'Tap to start 90s between rounds';
@@ -793,27 +422,19 @@
     timerSeconds = 90;
     document.getElementById('restCountdown').textContent = '1:30';
     document.getElementById('restSub').textContent = 'Tap to start 90s between rounds';
-
     for (let i = 1; i <= TOTAL; i++) {
-      const card = document.getElementById('ex' + i);
-      const check = document.getElementById('check' + i);
-      const detail = document.getElementById('detail' + i);
-      card.classList.remove('completed');
-      check.innerHTML = '';
-      check.style.color = '';
-      check.style.fontWeight = '';
-      detail.classList.remove('open');
+      document.getElementById('ex' + i).classList.remove('completed');
+      document.getElementById('check' + i).innerHTML = '';
+      document.getElementById('detail' + i).classList.remove('open');
+      document.getElementById('info' + i).classList.remove('open');
     }
-
     ['r1','r2','r3'].forEach((id, i) => {
       const btn = document.getElementById(id);
       btn.classList.remove('active', 'done');
-      const texts = ['Go', 'Rest 90s', 'Finish strong'];
-      btn.querySelector('.round-text').textContent = texts[i];
+      btn.querySelector('.round-text').textContent = ['Go', 'Rest 90s', 'Finish strong'][i];
     });
     document.getElementById('r1').classList.add('active');
     document.getElementById('completion').classList.remove('show');
-    detailOpen = null;
     updateProgress();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
